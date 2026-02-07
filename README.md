@@ -9,3 +9,8 @@
     - 打开文件资源管理器:`C:\Users\{Username}\.platformio`
     - 删除 `.platformio\packages\framework-cmsis-stm32f1\Source\Templates\gcc`下**除了`link`文件夹**的所有文件。
     - 删除 `.platformio\packages\framework-cmsis-stm32f1\Include`下所有文件。
+
+## mapping：
+Core <->  include
+Lib  <->  src/STM32F10x_StdPeriph_Driver
+User <->  src
