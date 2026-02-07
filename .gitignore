@@ -3,3 +3,5 @@
 .vscode/*
 
 !.vscode/extensions.json
+!.vscode/settings.json
+!.clang-format

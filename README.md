@@ -1,3 +1,5 @@
+## platformio开发stm32 + clang-format格式化
+
 ## 使用方法
 
 1. `git clone https://gitee.com/hanesheng/stm32f10x_pio_template.git` {项目名字}
