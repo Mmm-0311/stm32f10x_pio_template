@@ -139,5 +139,81 @@ void Delay_S(uint32_t s);    // 秒延时
 2. 在 CLion 设置中配置 PlatformIO 工具链
 3. 打开项目目录即可使用
 
+------
+
+## printf 串口重定向（等效 Keil MicroLIB）
+
+本项目支持在 PlatformIO + GCC 环境下实现等效 Keil "Use MicroLIB" 的轻量级标准库配置，并将 `printf()` 输出重定向到 USART1。
+
+### 1. 启用轻量级标准库（newlib-nano）
+
+在 `platformio.ini` 中添加：
+
+```ini
+build_flags =
+    -specs=nano.specs
+```
+
+如需支持浮点格式输出：
+
+```ini
+    -u _printf_float
+```
+
+说明：
+
+- `-specs=nano.specs` 使用 newlib-nano，减小 libc 占用空间
+- 功能等效于 Keil 勾选 "Use MicroLIB"
+- 不依赖 semihosting
+
+------
+
+### 2. 修改 unistd.h库中的系统调用函数_write
+
+```c
+#include <unistd.h>
+
+int _write(int fd, const char *ptr, int len)
+{
+    (void)fd;
+
+    for (int i = 0; i < len; i++)
+    {
+        while (!(USART1->SR & USART_FLAG_TXE));
+        USART1->DR = (uint16_t)ptr[i];
+    }
+
+    return len;
+}
+```
+
+实现原理：
+
+```
+printf()
+   ↓
+vfprintf()
+   ↓
+_write()
+   ↓
+USART1->DR
+```
+
+通过重写 `_write()`，接管标准输出，将数据逐字节发送至 USART1。
+
+
+
+------
+
+### 3. 与 Keil 配置对比
+
+| Keil MDK      | PlatformIO        |
+| ------------- | ----------------- |
+| Use MicroLIB  | -specs=nano.specs |
+| 重写 fputc()  | 重写 _write()     |
+| printf → UART | printf → UART     |
+
+至此，项目已支持轻量级标准库 + printf 串口调试输出功能。
+
 
 ## 许可证
