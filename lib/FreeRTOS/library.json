@@ -1,0 +1,11 @@
+{
+  "name": "FreeRTOS-Kernel-Local",
+  "version": "10.5.1",
+  "description": "Local FreeRTOS kernel files migrated from Keil demo",
+  "frameworks": "*",
+  "platforms": "ststm32",
+  "build": {
+    "includeDir": ".",
+    "srcDir": "."
+  }
+}

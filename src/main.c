@@ -1,13 +1,45 @@
-#include "stm32f10x.h"                  // Device header
+#include "stm32f10x.h"
+
+#include "FreeRTOS.h"
+#include "task.h"
+
+#include "DebugUSART1.h"
+
+static void task1(void *arg) {
+    (void)arg;
+    while (1) {
+        vTaskDelay(1);
+    }
+}
+
+static void task2(void *arg) {
+    (void)arg;
+    while (1) {
+        vTaskDelay(1);
+    }
+}
 
 int main(void) {
-    RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOC, ENABLE);
-    GPIO_InitTypeDef GPIO_InitStruct;
-    GPIO_InitStruct.GPIO_Mode = GPIO_Mode_Out_OD;
-    GPIO_InitStruct.GPIO_Pin = GPIO_Pin_13;
-    GPIO_InitStruct.GPIO_Speed = GPIO_Speed_2MHz;
-    GPIO_Init(GPIOC, &GPIO_InitStruct);
+    DebugUSART1_Init();
+    printf1("system start \n");
+
+    xTaskCreate(task1,
+                "Task1",
+                configMINIMAL_STACK_SIZE,
+                NULL,
+                tskIDLE_PRIORITY + 1,
+                NULL);
+
+    xTaskCreate(task2,
+                "Task2",
+                configMINIMAL_STACK_SIZE,
+                NULL,
+                tskIDLE_PRIORITY + 1,
+                NULL);
+
+    printf1("tasks created \n");
+    vTaskStartScheduler();
+
     while (1) {
-		
     }
 }

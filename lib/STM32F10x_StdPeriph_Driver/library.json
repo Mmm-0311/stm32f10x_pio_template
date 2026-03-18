@@ -1,0 +1,18 @@
+{
+  "name": "STM32F10x_StdPeriph_Driver",
+  "version": "3.5.0",
+  "description": "STM32F10x Standard Peripheral Library for PlatformIO local project use",
+  "keywords": [
+    "stm32",
+    "f1",
+    "stdperiph",
+    "spl"
+  ],
+  "license": "ST",
+  "frameworks": "*",
+  "platforms": "ststm32",
+  "build": {
+    "includeDir": "inc",
+    "srcDir": "src"
+  }
+}
